@@ -1,18 +1,18 @@
-// SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.13;
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
 
-import {Script} from "forge-std/Script.sol";
-import {Counter} from "../src/Counter.sol";
+import "forge-std/Script.sol";
+import "../src/Swapper.sol";
 
-contract CounterScript is Script {
-    Counter public counter;
+contract CreatePoolScript is Script {
+    function run() external {
+        // 1. Récupérer la clé privée du .env
+        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        
 
-    function setUp() public {}
-
-    function run() public {
-        vm.startBroadcast();
-
-        counter = new Counter();
+        vm.startBroadcast(deployerPrivateKey);
+        new Swapper(vm.envAddress("ROUTER"), vm.envAddress("POOL_MANAGER"), vm.envAddress("PERMIT2"), vm.envAddress("POSITION_MANAGER"));
+       
 
         vm.stopBroadcast();
     }
